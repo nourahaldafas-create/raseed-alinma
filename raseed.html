@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>رصيد — بنك الإنماء</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --dark:#0D0E14;--dark-2:#16181F;--dark-3:#1E2029;--dark-4:#26293A;
+      --cream:#EDE8DF;--cream-soft:#F5F2EC;
+      --purple:#7B6FD0;--purple-soft:#A89FE0;
+      --gold:#C9A84C;--gold-light:rgba(201,168,76,.1);
+      --text:#EDE8DF;--text-soft:rgba(237,232,223,.55);--text-muted:rgba(237,232,223,.3);
+      --border:rgba(237,232,223,.08);--border-mid:rgba(237,232,223,.14);
+      --green:#34D399;--green-bg:rgba(52,211,153,.1);
+      --amber:#FBBF24;--amber-bg:rgba(251,191,36,.1);
+      --red:#F87171;--red-bg:rgba(248,113,113,.1);
+      --r:18px;--rs:10px;
+    }
+    body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--dark);color:var(--text);min-height:100vh}
+    /* NAV */
+    nav{background:var(--dark-2);border-bottom:1px solid var(--border);padding:0 36px;height:66px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+    .brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--cream)}
+    .logo-mark{width:34px;height:34px;background:var(--cream);border-radius:8px;display:grid;place-items:center}
+    .logo-mark svg{width:22px;height:22px}
+    .nav-links{display:flex;gap:4px;list-style:none}
+    .nav-links a{color:var(--text-soft);text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 14px;border-radius:8px;transition:all .2s}
+    .nav-links a:hover{color:var(--text);background:var(--border)}
+    .nav-links a.active{color:var(--cream);background:var(--dark-4)}
+    .nav-right{display:flex;align-items:center;gap:14px}
+    .nav-bal{font-size:13px;color:var(--text-soft);text-align:right}
+    .nav-bal strong{display:block;font-size:15px;font-weight:700;color:var(--cream)}
+    .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--purple-soft));display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+    /* SHELL */
+    .shell{max-width:1060px;margin:0 auto;padding:40px 24px 80px}
+    /* HEADER */
+    .page-header{margin-bottom:36px;display:flex;align-items:flex-end;justify-content:space-between}
+    .eyebrow{font-size:11px;font-weight:600;color:var(--purple-soft);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+    .page-title{font-size:30px;font-weight:700;color:var(--cream);margin-bottom:6px;letter-spacing:-.5px}
+    .page-sub{font-size:14px;color:var(--text-soft)}
+    .hbadge{background:var(--gold-light);border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:14px 22px;text-align:center}
+    .hbadge .val{font-size:24px;font-weight:700;color:var(--gold);display:block}
+    .hbadge .lbl{font-size:11px;color:var(--text-muted)}
+    /* STATS */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+    .sc{background:var(--dark-3);border:1px solid var(--border-mid);border-radius:var(--r);padding:24px}
+    .sc-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;margin-bottom:14px}
+    .sc-label{font-size:12px;color:var(--text-muted);margin-bottom:6px;font-weight:500}
+    .sc-val{font-size:28px;font-weight:700;color:var(--cream);line-height:1;margin-bottom:4px}
+    .sc-val span{font-size:13px;font-weight:400;color:var(--text-soft)}
+    .sc-note{font-size:12px;color:var(--text-muted)}
+    .c-green{color:var(--green)!important}.c-amber{color:var(--amber)!important}
+    /* ALERT */
+    .alert{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.18);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;gap:16px;margin-bottom:28px;cursor:pointer;transition:border-color .2s}
+    .alert:hover{border-color:rgba(251,191,36,.35)}
+    .dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex-shrink:0;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+    .alert-txt strong{display:block;font-size:14px;font-weight:700;color:var(--cream);margin-bottom:2px}
+    .alert-txt p{font-size:13px;color:var(--text-soft)}
+    .alert-btn{margin-right:auto;background:var(--amber);color:#0D0E14;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s}
+    .alert-btn:hover{opacity:.85}
+    /* SECTION */
+    .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+    .sec-title{font-size:16px;font-weight:700;color:var(--cream)}
+    .tabs{display:flex;gap:6px}
+    .tab{padding:6px 14px;border-radius:20px;border:1px solid var(--border-mid);background:transparent;font-size:12.5px;font-weight:500;color:var(--text-soft);cursor:pointer;font-family:inherit;transition:all .2s}
+    .tab:hover{background:var(--dark-4);color:var(--cream)}
+    .tab.active{background:var(--dark-4);border-color:var(--purple);color:var(--purple-soft)}
+    /* CARDS */
+    .sub-list{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+    .sub-card{background:var(--dark-3);border:1px solid var(--border-mid);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;gap:16px;transition:background .2s,border-color .2s}
+    .sub-card:hover{background:var(--dark-4);border-color:rgba(237,232,223,.2)}
+    .sub-logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+    .sub-info{flex:1;min-width:0}
+    .sub-name{font-size:15px;font-weight:700;color:var(--cream);margin-bottom:3px}
+    .sub-meta{font-size:12px;color:var(--text-muted)}
+    .sub-right{display:flex;align-items:center;gap:14px}
+    .sub-price{font-size:17px;font-weight:700;color:var(--cream);white-space:nowrap}
+    .sub-cycle{font-size:11px;color:var(--text-muted);display:block;text-align:left}
+    .badge{padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap}
+    .b-active{background:var(--green-bg);color:var(--green)}
+    .b-forgotten{background:var(--amber-bg);color:var(--amber)}
+    .b-suspect{background:var(--red-bg);color:var(--red)}
+    .sub-actions{display:flex;gap:8px}
+    .btn-k{padding:7px 14px;border-radius:8px;border:1px solid var(--border-mid);background:transparent;font-size:13px;font-weight:600;color:var(--text-soft);cursor:pointer;font-family:inherit;transition:all .2s}
+    .btn-k:hover{border-color:var(--purple);color:var(--purple-soft)}
+    .btn-x{padding:7px 14px;border-radius:8px;border:1px solid rgba(248,113,113,.2);background:var(--red-bg);font-size:13px;font-weight:600;color:var(--red);cursor:pointer;font-family:inherit;transition:all .2s}
+    .btn-x:hover{background:var(--red);color:#fff;border-color:var(--red)}
+    /* GOAL */
+    .goal{background:var(--dark-3);border:1px solid var(--border-mid);border-radius:var(--r);padding:30px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;position:relative;overflow:hidden}
+    .goal::before{content:'';position:absolute;top:-60px;left:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(123,111,208,.15),transparent 70%);pointer-events:none}
+    .goal-lbl{font-size:11px;font-weight:600;color:var(--purple-soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+    .goal-title{font-size:20px;font-weight:700;color:var(--cream);margin-bottom:4px}
+    .goal-sub{font-size:13px;color:var(--text-soft);margin-bottom:20px}
+    .bar-wrap{background:rgba(255,255,255,.06);border-radius:6px;height:6px;margin-bottom:8px;overflow:hidden}
+    .bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:6px;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+    .bar-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)}
+    .goal-right{text-align:center}
+    .goal-emoji{font-size:56px;line-height:1;margin-bottom:12px}
+    .goal-months{background:var(--gold-light);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:16px 24px}
+    .goal-months .n{font-size:28px;font-weight:700;color:var(--gold)}
+    .goal-months .l{font-size:11px;color:var(--text-muted)}
+    /* MODAL */
+    .overlay{position:fixed;inset:0;background:rgba(5,6,10,.8);backdrop-filter:blur(8px);display:none;place-items:center;z-index:200}
+    .overlay.open{display:grid}
+    .modal{background:var(--dark-2);border:1px solid var(--border-mid);border-radius:24px;padding:36px;max-width:420px;width:90%;animation:up .3s cubic-bezier(.4,0,.2,1)}
+    @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .m-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .m-icon{width:44px;height:44px;background:var(--amber-bg);border-radius:12px;display:grid;place-items:center;font-size:22px}
+    .m-head h2{font-size:18px;font-weight:700;color:var(--cream)}
+    .m-body{font-size:14px;color:var(--text-soft);line-height:1.75;margin-bottom:20px}
+    .m-body strong{color:var(--cream)}
+    .m-timer{background:var(--amber-bg);border:1px solid rgba(251,191,36,.15);border-radius:12px;padding:16px;margin-bottom:20px;text-align:center}
+    .t-lbl{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+    .t-val{font-size:30px;font-weight:700;color:var(--amber);letter-spacing:2px}
+    .m-save{background:var(--green-bg);border:1px solid rgba(52,211,153,.15);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--green);margin-bottom:20px}
+    .m-btns{display:flex;gap:10px}
+    .mb-k{flex:1;padding:13px;border-radius:12px;border:1px solid var(--border-mid);background:transparent;font-size:14px;font-weight:700;color:var(--text-soft);cursor:pointer;font-family:inherit;transition:all .2s}
+    .mb-k:hover{border-color:var(--purple);color:var(--purple-soft)}
+    .mb-x{flex:1;padding:13px;border-radius:12px;border:none;background:var(--red);font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:opacity .2s}
+    .mb-x:hover{opacity:.85}
+    /* TOAST */
+    .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--dark-2);border:1px solid var(--border-mid);color:var(--cream);padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.5);z-index:300;transition:transform .4s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    @media(max-width:640px){.stats{grid-template-columns:1fr}nav .nav-links{display:none}.page-header{flex-direction:column;gap:16px;align-items:flex-start}.goal{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="logo-mark">
+      <svg viewBox="0 0 22 22" fill="none">
+        <rect x="2" y="2" width="8" height="8" rx="2" fill="#0D0E14"/>
+        <rect x="12" y="2" width="8" height="8" rx="2" fill="#0D0E14"/>
+        <rect x="2" y="12" width="8" height="8" rx="2" fill="#0D0E14"/>
+        <rect x="12" y="12" width="8" height="8" rx="2" fill="#C9A84C"/>
+      </svg>
+    </div>
+    الإنماء
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">الرئيسية</a></li>
+    <li><a href="#">حساباتي</a></li>
+    <li><a href="#" class="active">رصيد</a></li>
+    <li><a href="#">التحويلات</a></li>
+    <li><a href="#">الخدمات</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-bal">الرصيد الكلي<strong>29,750 ر.س</strong></div>
+    <div class="avatar">م</div>
+  </div>
+</nav>
+
+<div class="shell">
+
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">ميزة رصيد</p>
+      <h1 class="page-title">اشتراكاتك تحت السيطرة</h1>
+      <p class="page-sub">رصدنا كل مدفوعاتك المتكررة وصنّفناها — أنت تقرر البقية.</p>
+    </div>
+    <div class="hbadge">
+      <span class="val">1,524 ر</span>
+      <span class="lbl">توفيرك المحتمل سنوياً</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="sc">
+      <div class="sc-icon" style="background:rgba(123,111,208,.12)">📊</div>
+      <p class="sc-label">إجمالي الاشتراكات الشهرية</p>
+      <p class="sc-val">342 <span>ر.س</span></p>
+      <p class="sc-note c-amber">٦ اشتراكات نشطة</p>
+    </div>
+    <div class="sc">
+      <div class="sc-icon" style="background:var(--amber-bg)">⚠️</div>
+      <p class="sc-label">اشتراكات منسية</p>
+      <p class="sc-val">127 <span>ر.س</span></p>
+      <p class="sc-note">لم تُستخدم منذ +٦٠ يوم</p>
+    </div>
+    <div class="sc">
+      <div class="sc-icon" style="background:var(--green-bg)">💰</div>
+      <p class="sc-label">توفيرك إذا ألغيت المنسية</p>
+      <p class="sc-val">127 <span>ر/شهر</span></p>
+      <p class="sc-note c-green">↑ ١٥٢٤ ريال سنوياً</p>
+    </div>
+  </div>
+
+  <div class="alert" onclick="openModal()">
+    <div class="dot"></div>
+    <div class="alert-txt">
+      <strong>⏰ خصم قادم غداً — OSN+</strong>
+      <p>سيُخصم ٤٩ ريال غداً الساعة ١٢:٠٠ ظهراً · لم تستخدمه منذ ٩٠ يوماً</p>
+    </div>
+    <button class="alert-btn">قرر الآن</button>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec-title">جميع اشتراكاتك</h2>
+    <div class="tabs">
+      <button class="tab active" onclick="doFilter(this,'all')">الكل (٦)</button>
+      <button class="tab" onclick="doFilter(this,'active')">نشطة (٣)</button>
+      <button class="tab" onclick="doFilter(this,'forgotten')">منسية (٢)</button>
+      <button class="tab" onclick="doFilter(this,'suspect')">مشبوهة (١)</button>
+    </div>
+  </div>
+
+  <div class="sub-list" id="subList">
+    <div class="sub-card" data-status="active">
+      <div class="sub-logo" style="background:rgba(52,211,153,.08)">🎬</div>
+      <div class="sub-info"><p class="sub-name">شاهد VIP</p><p class="sub-meta">آخر استخدام: منذ ٣ أيام · التجديد ٥ يوليو</p></div>
+      <div class="sub-right">
+        <div><span class="sub-price">89 ر</span><span class="sub-cycle">شهرياً</span></div>
+        <span class="badge b-active">نشط ✓</span>
+        <div class="sub-actions"><button class="btn-k">استمر</button></div>
+      </div>
+    </div>
+    <div class="sub-card" data-status="forgotten">
+      <div class="sub-logo" style="background:rgba(251,191,36,.08)">🎵</div>
+      <div class="sub-info"><p class="sub-name">Spotify Premium</p><p class="sub-meta">آخر استخدام: منذ ٧٢ يوم · التجديد ٨ يوليو</p></div>
+      <div class="sub-right">
+        <div><span class="sub-price">28 ر</span><span class="sub-cycle">شهرياً</span></div>
+        <span class="badge b-forgotten">منسي ⚠️</span>
+        <div class="sub-actions"><button class="btn-k">استمر</button><button class="btn-x" onclick="cancelSub(this,'Spotify',28)">أوقف</button></div>
+      </div>
+    </div>
+    <div class="sub-card" data-status="forgotten">
+      <div class="sub-logo" style="background:rgba(248,113,113,.08)">📺</div>
+      <div class="sub-info"><p class="sub-name">OSN+</p><p class="sub-meta">آخر استخدام: منذ ٩٠ يوم · الخصم غداً</p></div>
+      <div class="sub-right">
+        <div><span class="sub-price">49 ر</span><span class="sub-cycle">شهرياً</span></div>
+        <span class="badge b-forgotten">منسي ⚠️</span>
+        <div class="sub-actions"><button class="btn-k">استمر</button><button class="btn-x" onclick="cancelSub(this,'OSN+',49)">أوقف</button></div>
+      </div>
+    </div>
+    <div class="sub-card" data-status="suspect">
+      <div class="sub-logo" style="background:rgba(248,113,113,.06)">❓</div>
+      <div class="sub-info"><p class="sub-name">خدمة غير معروفة</p><p class="sub-meta">تتكرر منذ ٤ أشهر · لا يوجد اسم تاجر واضح</p></div>
+      <div class="sub-right">
+        <div><span class="sub-price">15 ر</span><span class="sub-cycle">شهرياً</span></div>
+        <span class="badge b-suspect">مشبوه 🔴</span>
+        <div class="sub-actions"><button class="btn-k">أعرفها</button><button class="btn-x" onclick="cancelSub(this,'المجهولة',15)">أوقف</button></div>
+      </div>
+    </div>
+    <div class="sub-card" data-status="active">
+      <div class="sub-logo" style="background:rgba(52,211,153,.08)">📱</div>
+      <div class="sub-info"><p class="sub-name">STC Play</p><p class="sub-meta">آخر استخدام: منذ يومين · التجديد ١٢ يوليو</p></div>
+      <div class="sub-right">
+        <div><span class="sub-price">69 ر</span><span class="sub-cycle">شهرياً</span></div>
+        <span class="badge b-active">نشط ✓</span>
+        <div class="sub-actions"><button class="btn-k">استمر</button></div>
+      </div>
+    </div>
+    <div class="sub-card" data-status="active">
+      <div class="sub-logo" style="background:rgba(52,211,153,.08)">🎮</div>
+      <div class="sub-info"><p class="sub-name">PlayStation Plus</p><p class="sub-meta">آخر استخدام: أمس · التجديد ٢٠ يوليو</p></div>
+      <div class="sub-right">
+        <div><span class="sub-price">92 ر</span><span class="sub-cycle">شهرياً</span></div>
+        <span class="badge b-active">نشط ✓</span>
+        <div class="sub-actions"><button class="btn-k">استمر</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="goal">
+    <div>
+      <p class="goal-lbl">هدفك المالي</p>
+      <h3 class="goal-title">رحلة إسطنبول ✈️</h3>
+      <p class="goal-sub">بإلغاء الاشتراكات المنسية توفرين ١٢٧ ريال شهرياً نحو هدفك</p>
+      <div class="bar-wrap"><div class="bar" id="goalBar" style="width:31%"></div></div>
+      <div class="bar-meta"><span id="savedLbl">٣٨١ ريال وُفّرت</span><span>الهدف: ١٢٠٠ ريال</span></div>
+    </div>
+    <div class="goal-right">
+      <div class="goal-emoji">✈️</div>
+      <div class="goal-months"><div class="n" id="monthsN">٧</div><div class="l">أشهر للهدف</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="ov" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="m-head"><div class="m-icon">⏰</div><h2>خصم قادم غداً</h2></div>
+    <p class="m-body">سيُخصم <strong>٤٩ ريال</strong> لاشتراك <strong>OSN+</strong> غداً الساعة ١٢:٠٠ ظهراً.<br>لم تستخدم هذا الاشتراك منذ <strong>٩٠ يوماً</strong>.</p>
+    <div class="m-timer"><p class="t-lbl">الوقت المتبقي للقرار</p><p class="t-val" id="tv">23:59:47</p></div>
+    <div class="m-save">✅ بإلغاء هذا الاشتراك توفرين <strong>٥٨٨ ريال سنوياً</strong></div>
+    <div class="m-btns">
+      <button class="mb-k" onclick="closeModal()">استمر في الاشتراك</button>
+      <button class="mb-x" onclick="cancelFromModal()">أوقف الاشتراك</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  function doFilter(btn,s){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.sub-card').forEach(c=>{c.style.display=(s==='all'||c.dataset.status===s)?'flex':'none'});
+  }
+  function openModal(){document.getElementById('ov').classList.add('open');startTimer()}
+  function closeModal(e){if(!e||e.target===document.getElementById('ov'))document.getElementById('ov').classList.remove('open')}
+  function cancelFromModal(){closeModal();remove('OSN+',49);document.querySelector('.alert').style.display='none'}
+  function cancelSub(btn,name,amt){remove(name,amt)}
+  function remove(name,amt){
+    document.querySelectorAll('.sub-card').forEach(c=>{
+      if(c.querySelector('.sub-name')?.textContent.includes(name.split(' ')[0])){
+        c.style.transition='opacity .4s,transform .4s';c.style.opacity='0';c.style.transform='translateX(-16px)';
+        setTimeout(()=>c.remove(),400);
+      }
+    });
+    showToast(`✅ تم إلغاء ${name} · وفّرتِ ${amt*12} ريال سنوياً`);
+    updateGoal(amt);
+  }
+  let saved=381;
+  function updateGoal(m){
+    saved+=m;
+    const pct=Math.min((saved/1200)*100,100);
+    const mo=Math.max(Math.ceil((1200-saved)/127),0);
+    document.getElementById('goalBar').style.width=pct+'%';
+    document.getElementById('savedLbl').textContent=`${saved.toLocaleString('ar-SA')} ريال وُفّرت`;
+    document.getElementById('monthsN').textContent=mo||'🎉';
+  }
+  function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+  let secs=86387,started=false;
+  function startTimer(){
+    if(started)return;started=true;
+    setInterval(()=>{
+      const h=String(Math.floor(secs/3600)).padStart(2,'0');
+      const m=String(Math.floor((secs%3600)/60)).padStart(2,'0');
+      const s=String(secs%60).padStart(2,'0');
+      document.getElementById('tv').textContent=`${h}:${m}:${s}`;
+      if(secs>0)secs--;
+    },1000);
+  }
+</script>
+</body>
+</html>
