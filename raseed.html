@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>رصيد | مصرف الإنماء</title>
+  <title>مصرف الإنماء — الخدمات المصرفية الرقمية</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -36,7 +36,7 @@
     .lang{color:rgba(255,255,255,.72);text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.5px}
     .lang:hover{color:#fff}
     nav{background:var(--card);border-bottom:1px solid var(--border);padding:0 36px;height:72px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
-    .brand{display:flex;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px;cursor:pointer}
     .logo-mark{width:40px;height:40px;flex-shrink:0}
     .logo-mark svg{width:40px;height:40px;display:block}
     .brand-txt{display:flex;flex-direction:column;line-height:1.25}
@@ -44,7 +44,7 @@
     .brand-en{font-size:11px;font-weight:600;color:var(--navy);letter-spacing:1px}
     .nav-links{display:flex;gap:4px;list-style:none;height:100%}
     .nav-links li{display:flex}
-    .nav-links a{color:var(--text-soft);text-decoration:none;font-size:13.5px;font-weight:500;padding:0 16px;display:flex;align-items:center;position:relative;transition:color .2s}
+    .nav-links a{color:var(--text-soft);text-decoration:none;font-size:13.5px;font-weight:500;padding:0 16px;display:flex;align-items:center;position:relative;transition:color .2s;white-space:nowrap}
     .nav-links a:hover{color:var(--navy)}
     .nav-links a.active{color:var(--navy);font-weight:700}
     .nav-links a.active::after{content:'';position:absolute;bottom:0;right:14px;left:14px;height:3px;background:var(--copper);border-radius:3px 3px 0 0}
@@ -58,8 +58,11 @@
     .crumbs a:hover{color:var(--copper)}
     .crumbs .sep{color:var(--text-muted);font-size:14px}
     .crumbs .here{color:var(--navy);font-weight:600}
-    /* SHELL */
+    /* SHELL + ROUTER */
     .shell{max-width:1060px;margin:0 auto;padding:26px 24px 80px}
+    .page{display:none}
+    .page.on{display:block;animation:fade .3s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
     /* HEADER */
     .page-header{margin-bottom:36px;display:flex;align-items:flex-end;justify-content:space-between}
     .eyebrow{font-size:11px;font-weight:600;color:var(--copper);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
@@ -76,7 +79,100 @@
     .sc-val{font-size:28px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px}
     .sc-val span{font-size:13px;font-weight:400;color:var(--text-soft)}
     .sc-note{font-size:12px;color:var(--text-muted)}
-    .c-green{color:var(--green)!important}.c-amber{color:var(--amber)!important}
+    .c-green{color:var(--green)!important}.c-amber{color:var(--amber)!important}.c-red{color:var(--red)!important}
+    /* QUICK ACTIONS */
+    .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+    .qa button{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:600;color:var(--navy);cursor:pointer;box-shadow:var(--shadow);transition:all .2s}
+    .qa button:hover{border-color:var(--copper);transform:translateY(-2px)}
+    .qa .qi{font-size:22px}
+    /* PROMO */
+    .promo{background:linear-gradient(135deg,var(--navy) 0%,#0E3A52 100%);border-radius:var(--r);padding:28px 30px;display:flex;align-items:center;gap:20px;margin-bottom:28px;position:relative;overflow:hidden}
+    .promo::before{content:'';position:absolute;top:-40px;left:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(216,168,126,.25),transparent 70%)}
+    .promo-txt{flex:1}
+    .promo-tag{display:inline-block;background:rgba(216,168,126,.2);color:var(--copper-light);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:10px}
+    .promo h3{color:#fff;font-size:19px;font-weight:700;margin-bottom:6px}
+    .promo p{color:rgba(255,255,255,.75);font-size:13.5px}
+    .promo-btn{background:var(--copper);color:#fff;border:none;border-radius:10px;padding:12px 26px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s;white-space:nowrap}
+    .promo-btn:hover{opacity:.88}
+    /* TX LIST */
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:28px;overflow:hidden}
+    .panel-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .panel-title{font-size:15px;font-weight:700;color:var(--navy)}
+    .tx-row{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--border)}
+    .tx-row:last-child{border-bottom:none}
+    .tx-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex-shrink:0;background:var(--card-2)}
+    .tx-info{flex:1;min-width:0}
+    .tx-name{font-size:13.5px;font-weight:600;color:var(--navy)}
+    .tx-date{font-size:11.5px;color:var(--text-muted)}
+    .tx-amt{font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap}
+    .tx-amt.in{color:var(--green)}
+    .pill{font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--copper-bg);color:var(--copper-dark);cursor:pointer;white-space:nowrap}
+    /* ACCOUNTS */
+    .acct-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+    .acct{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+    .acct-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+    .acct-name{font-size:14px;font-weight:700;color:var(--navy)}
+    .acct-num{font-size:12px;color:var(--text-muted)}
+    .acct-bal{font-size:26px;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .acct-bal span{font-size:13px;font-weight:400;color:var(--text-soft)}
+    .iban{font-size:11.5px;color:var(--text-muted);letter-spacing:.5px;margin-bottom:16px;direction:ltr;text-align:right}
+    .acct-actions{display:flex;gap:8px}
+    /* FINANCE */
+    .fin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+    .fin-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+    .fin-ic{font-size:26px}
+    .fin-name{font-size:15px;font-weight:700;color:var(--navy)}
+    .fin-desc{font-size:12.5px;color:var(--text-soft);flex:1;line-height:1.6}
+    .fin-rate{font-size:12px;color:var(--copper-dark);font-weight:600}
+    .calc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;margin-bottom:28px}
+    .calc-fields{display:flex;flex-direction:column;gap:18px}
+    .cf label{display:block;font-size:12.5px;font-weight:600;color:var(--text-soft);margin-bottom:8px}
+    .cf label b{color:var(--navy);font-weight:700}
+    .cf input[type=range]{width:100%;accent-color:var(--copper)}
+    .calc-out{text-align:center;background:var(--copper-bg);border:1px solid rgba(181,118,74,.2);border-radius:14px;padding:22px 34px}
+    .calc-out .co-val{font-size:32px;font-weight:700;color:var(--copper-dark)}
+    .calc-out .co-lbl{font-size:11.5px;color:var(--text-soft);margin-top:2px}
+    .calc-out .co-tot{font-size:11px;color:var(--text-muted);margin-top:10px}
+    /* CARDS PAGE */
+    .cards-wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;margin-bottom:28px}
+    .mada{width:340px;height:210px;border-radius:18px;background:linear-gradient(135deg,var(--navy) 0%,#0E3A52 90%);padding:22px;position:relative;color:#fff;box-shadow:0 14px 34px rgba(0,21,34,.3);transition:filter .3s,opacity .3s}
+    .mada.frozen{filter:grayscale(1);opacity:.65}
+    .mada-frozen-tag{position:absolute;inset:0;display:none;place-items:center}
+    .mada.frozen .mada-frozen-tag{display:grid}
+    .mada-frozen-tag span{background:rgba(0,0,0,.55);padding:8px 20px;border-radius:10px;font-size:14px;font-weight:700}
+    .mada-top{display:flex;justify-content:space-between;align-items:flex-start}
+    .mada-logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+    .mada-logo svg{width:28px;height:28px}
+    .chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--copper-light),var(--copper-dark));margin-top:26px}
+    .mada-num{font-size:19px;letter-spacing:3px;margin-top:14px;direction:ltr;text-align:left;font-weight:600}
+    .mada-bottom{display:flex;justify-content:space-between;margin-top:16px;font-size:11.5px;color:rgba(255,255,255,.8)}
+    .ctl{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+    .ctl-row{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border)}
+    .ctl-row:last-child{border-bottom:none}
+    .ctl-info strong{display:block;font-size:13.5px;font-weight:700;color:var(--navy)}
+    .ctl-info span{font-size:12px;color:var(--text-muted)}
+    .switch{position:relative;width:44px;height:24px;flex-shrink:0}
+    .switch input{opacity:0;width:0;height:0}
+    .slider{position:absolute;cursor:pointer;inset:0;background:rgba(0,33,52,.15);border-radius:24px;transition:.3s}
+    .slider::before{content:'';position:absolute;height:18px;width:18px;right:3px;top:3px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+    .switch input:checked + .slider{background:var(--copper)}
+    .switch input:checked + .slider::before{transform:translateX(-20px)}
+    /* INVEST */
+    .inv-wrap{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start;margin-bottom:28px}
+    .fund-row{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--border)}
+    .fund-row:last-child{border-bottom:none}
+    .fund-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--lavender-bg)}
+    .fund-info{flex:1}
+    .fund-name{font-size:13.5px;font-weight:700;color:var(--navy)}
+    .fund-type{font-size:11.5px;color:var(--text-muted)}
+    .fund-perf{font-size:14px;font-weight:700;white-space:nowrap}
+    .chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);text-align:center}
+    .chart-card h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px}
+    /* BUTTONS */
+    .btn-k{padding:7px 14px;border-radius:8px;border:1px solid var(--border-mid);background:transparent;font-size:13px;font-weight:600;color:var(--text-soft);cursor:pointer;font-family:inherit;transition:all .2s}
+    .btn-k:hover{border-color:var(--copper);color:var(--copper-dark)}
+    .btn-c{padding:9px 20px;border-radius:8px;border:none;background:var(--navy);font-size:13px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:opacity .2s}
+    .btn-c:hover{opacity:.88}
     /* ALERT */
     .alert{background:rgba(180,83,9,.05);border:1px solid rgba(180,83,9,.2);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;gap:16px;margin-bottom:28px;cursor:pointer;transition:border-color .2s}
     .alert:hover{border-color:rgba(180,83,9,.4)}
@@ -93,7 +189,7 @@
     .tab{padding:6px 14px;border-radius:20px;border:1px solid var(--border-mid);background:var(--card);font-size:12.5px;font-weight:500;color:var(--text-soft);cursor:pointer;font-family:inherit;transition:all .2s}
     .tab:hover{background:var(--card-2);color:var(--navy)}
     .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
-    /* CARDS */
+    /* SUB CARDS */
     .sub-list{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
     .sub-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow);transition:background .2s,border-color .2s}
     .sub-card:hover{background:var(--card-2);border-color:var(--border-mid)}
@@ -109,8 +205,6 @@
     .b-forgotten{background:var(--amber-bg);color:var(--amber)}
     .b-suspect{background:var(--red-bg);color:var(--red)}
     .sub-actions{display:flex;gap:8px}
-    .btn-k{padding:7px 14px;border-radius:8px;border:1px solid var(--border-mid);background:transparent;font-size:13px;font-weight:600;color:var(--text-soft);cursor:pointer;font-family:inherit;transition:all .2s}
-    .btn-k:hover{border-color:var(--copper);color:var(--copper-dark)}
     .btn-x{padding:7px 14px;border-radius:8px;border:1px solid rgba(192,57,43,.25);background:var(--red-bg);font-size:13px;font-weight:600;color:var(--red);cursor:pointer;font-family:inherit;transition:all .2s}
     .btn-x:hover{background:var(--red);color:#fff;border-color:var(--red)}
     /* GOAL */
@@ -155,7 +249,18 @@
     /* TOAST */
     .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--navy);border:1px solid var(--navy-deep);color:#fff;padding:13px 22px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 12px 32px rgba(0,21,34,.3);z-index:300;opacity:0;transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .4s;white-space:nowrap}
     .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-    @media(max-width:640px){.stats{grid-template-columns:1fr}nav .nav-links{display:none}.topbar ul{display:none}.page-header{flex-direction:column;gap:16px;align-items:flex-start}.goal{grid-template-columns:1fr}footer{flex-direction:column;text-align:center}}
+    @media(max-width:760px){
+      .stats,.qa,.fin-grid,.acct-grid{grid-template-columns:1fr}
+      .topbar{padding:0 16px}.topbar ul{display:none}
+      nav{padding:0 16px;height:auto;flex-wrap:wrap;row-gap:0;padding-top:10px}
+      .nav-links{order:3;width:100%;overflow-x:auto;height:44px;-webkit-overflow-scrolling:touch}
+      .nav-links a{padding:0 12px;font-size:13px}
+      .page-header{flex-direction:column;gap:16px;align-items:flex-start}
+      .goal,.calc,.cards-wrap,.inv-wrap{grid-template-columns:1fr}
+      .mada{width:100%;max-width:340px}
+      .promo{flex-direction:column;align-items:flex-start}
+      footer{flex-direction:column;text-align:center}
+    }
   </style>
 </head>
 <body>
@@ -173,7 +278,7 @@
     </div>
   </div>
   <nav>
-    <div class="brand">
+    <div class="brand" onclick="location.hash='home'">
       <div class="logo-mark">
         <!-- شعار «باب الإنماء» الرسمي — مُعاد رسمه vector من ملف الهوية -->
         <svg viewBox="0 0 48 48" fill="none">
@@ -186,28 +291,296 @@
         <span class="brand-en">alinma</span>
       </div>
     </div>
-    <ul class="nav-links">
-      <li><a href="#">الحسابات</a></li>
-      <li><a href="#">التمويل</a></li>
-      <li><a href="#">البطاقات</a></li>
-      <li><a href="#" class="active">رصيد</a></li>
-      <li><a href="#">الاستثمار</a></li>
+    <ul class="nav-links" id="mainNav">
+      <li><a href="#home" data-route="home">الرئيسية</a></li>
+      <li><a href="#accounts" data-route="accounts">الحسابات</a></li>
+      <li><a href="#finance" data-route="finance">التمويل</a></li>
+      <li><a href="#cards" data-route="cards">البطاقات</a></li>
+      <li><a href="#raseed" data-route="raseed">رصيد</a></li>
+      <li><a href="#invest" data-route="invest">الاستثمار</a></li>
     </ul>
     <div class="nav-right">
       <div class="nav-bal">الرصيد الكلي<strong>29,750 ر.س</strong></div>
-      <div class="avatar">م</div>
+      <div class="avatar">ن</div>
     </div>
   </nav>
 </header>
 
-<div class="crumbs">
-  <a href="#">الرئيسية</a><span class="sep">‹</span>
-  <a href="#">الخدمات المصرفية الرقمية</a><span class="sep">‹</span>
-  <span class="here">رصيد</span>
-</div>
+<div class="crumbs" id="crumbs"></div>
 
 <div class="shell">
 
+<!-- ============ الرئيسية ============ -->
+<section class="page" id="page-home">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">لوحة التحكم</p>
+      <h1 class="page-title">أهلاً بعودتك، نورة 👋</h1>
+      <p class="page-sub" id="todayLine">هذا ملخص حساباتك اليوم</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="sc">
+      <div class="sc-icon" style="background:var(--lavender-bg)">🏦</div>
+      <p class="sc-label">الرصيد الكلي</p>
+      <p class="sc-val">29,750 <span>ر.س</span></p>
+      <p class="sc-note">الحساب الجاري ****4512</p>
+    </div>
+    <div class="sc">
+      <div class="sc-icon" style="background:var(--amber-bg)">💳</div>
+      <p class="sc-label">مصروفات يوليو</p>
+      <p class="sc-val">8,430 <span>ر.س</span></p>
+      <p class="sc-note c-amber">٦٤٪ من متوسطك الشهري</p>
+    </div>
+    <div class="sc">
+      <div class="sc-icon" style="background:var(--green-bg)">🌱</div>
+      <p class="sc-label">وفّرتها لك ميزة رصيد</p>
+      <p class="sc-val" id="homeSaved">381 <span>ر.س</span></p>
+      <p class="sc-note c-green">من إلغاء اشتراكات منسية</p>
+    </div>
+  </div>
+
+  <div class="qa">
+    <button onclick="showToast('✅ تم فتح نموذج التحويل — قريباً في النسخة الكاملة')"><span class="qi">↗️</span>تحويل جديد</button>
+    <button onclick="showToast('✅ تم عرض فواتيرك — لا توجد فواتير مستحقة')"><span class="qi">🧾</span>سداد فاتورة</button>
+    <button onclick="showToast('✅ تم شحن رصيد الجوال بنجاح')"><span class="qi">📱</span>شحن جوال</button>
+    <button onclick="showToast('✅ أُرسل كشف الحساب إلى بريدك الإلكتروني')"><span class="qi">📄</span>كشف حساب</button>
+  </div>
+
+  <div class="promo">
+    <div class="promo-txt">
+      <span class="promo-tag">جديد — ميزة رصيد</span>
+      <h3>عندك ٦ اشتراكات متكررة على بطاقتك</h3>
+      <p>رصيد حلّل عملياتك وصنّفها: نشطة، منسية، ومشبوهة — وقدّر توفيرك المحتمل بـ 1,524 ريال سنوياً.</p>
+    </div>
+    <button class="promo-btn" onclick="location.hash='raseed'">افتح رصيد</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-title">آخر العمليات</span>
+      <button class="btn-k" onclick="location.hash='accounts'">عرض الكل</button>
+    </div>
+    <div class="tx-row"><div class="tx-ic">💼</div><div class="tx-info"><p class="tx-name">إيداع راتب — وزارة التعليم</p><p class="tx-date">١ يوليو</p></div><span class="tx-amt in">+14,500 ر.س</span></div>
+    <div class="tx-row"><div class="tx-ic">🛒</div><div class="tx-info"><p class="tx-name">أمازون السعودية</p><p class="tx-date">١٤ يوليو</p></div><span class="tx-amt">-230 ر.س</span></div>
+    <div class="tx-row"><div class="tx-ic">🎬</div><div class="tx-info"><p class="tx-name">شاهد VIP</p><p class="tx-date">٥ يوليو</p></div><span class="pill" onclick="location.hash='raseed'">اشتراك · يتابعه رصيد</span><span class="tx-amt">-89 ر.س</span></div>
+    <div class="tx-row"><div class="tx-ic">🚕</div><div class="tx-info"><p class="tx-name">أوبر</p><p class="tx-date">١٢ يوليو</p></div><span class="tx-amt">-42 ر.س</span></div>
+    <div class="tx-row"><div class="tx-ic">🎵</div><div class="tx-info"><p class="tx-name">Spotify Premium</p><p class="tx-date">٨ يوليو</p></div><span class="pill" onclick="location.hash='raseed'">اشتراك · يتابعه رصيد</span><span class="tx-amt">-28 ر.س</span></div>
+  </div>
+</section>
+
+<!-- ============ الحسابات ============ -->
+<section class="page" id="page-accounts">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">حساباتي</p>
+      <h1 class="page-title">الحسابات</h1>
+      <p class="page-sub">إدارة حساباتك وعرض العمليات</p>
+    </div>
+    <button class="btn-c" onclick="showToast('✅ طلب فتح حساب جديد — قريباً في النسخة الكاملة')">+ حساب جديد</button>
+  </div>
+
+  <div class="acct-grid">
+    <div class="acct">
+      <div class="acct-top"><span class="acct-name">الحساب الجاري</span><span class="acct-num">****4512</span></div>
+      <p class="acct-bal">29,750 <span>ر.س</span></p>
+      <p class="iban">SA03 8000 0000 6080 1016 7519</p>
+      <div class="acct-actions">
+        <button class="btn-k" onclick="copyIban('SA0380000000608010167519')">نسخ الآيبان</button>
+        <button class="btn-k" onclick="showToast('✅ أُرسل كشف الحساب إلى بريدك الإلكتروني')">كشف حساب</button>
+      </div>
+    </div>
+    <div class="acct">
+      <div class="acct-top"><span class="acct-name">حساب الادخار</span><span class="acct-num">****9927</span></div>
+      <p class="acct-bal">85,200 <span>ر.س</span></p>
+      <p class="iban">SA44 8000 0000 6080 1099 2734</p>
+      <div class="acct-actions">
+        <button class="btn-k" onclick="copyIban('SA4480000000608010992734')">نسخ الآيبان</button>
+        <button class="btn-k" onclick="showToast('💡 عائد الادخار الحالي: 3.1٪ سنوياً')">تفاصيل العائد</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec-title">عمليات يوليو</h2>
+    <div class="tabs">
+      <button class="tab active" onclick="txFilter(this,'all')">الكل</button>
+      <button class="tab" onclick="txFilter(this,'sub')">اشتراكات متكررة</button>
+      <button class="tab" onclick="txFilter(this,'other')">أخرى</button>
+    </div>
+  </div>
+
+  <div class="panel" id="txList">
+    <div class="tx-row" data-kind="other"><div class="tx-ic">💼</div><div class="tx-info"><p class="tx-name">إيداع راتب — وزارة التعليم</p><p class="tx-date">١ يوليو · حوالة واردة</p></div><span class="tx-amt in">+14,500 ر.س</span></div>
+    <div class="tx-row" data-kind="sub"><div class="tx-ic">🎬</div><div class="tx-info"><p class="tx-name">شاهد VIP</p><p class="tx-date">٥ يوليو · عملية متكررة (MIT) · MCC 4899</p></div><span class="pill" onclick="location.hash='raseed'">يتابعه رصيد</span><span class="tx-amt">-89 ر.س</span></div>
+    <div class="tx-row" data-kind="other"><div class="tx-ic">⛽</div><div class="tx-info"><p class="tx-name">محطة الدريس</p><p class="tx-date">٦ يوليو · نقاط بيع</p></div><span class="tx-amt">-95 ر.س</span></div>
+    <div class="tx-row" data-kind="sub"><div class="tx-ic">🎵</div><div class="tx-info"><p class="tx-name">Spotify Premium</p><p class="tx-date">٨ يوليو · عملية متكررة (MIT) · MCC 5815</p></div><span class="pill" onclick="location.hash='raseed'">يتابعه رصيد</span><span class="tx-amt">-28 ر.س</span></div>
+    <div class="tx-row" data-kind="other"><div class="tx-ic">🛒</div><div class="tx-info"><p class="tx-name">تموينات العائلة</p><p class="tx-date">٩ يوليو · نقاط بيع</p></div><span class="tx-amt">-87 ر.س</span></div>
+    <div class="tx-row" data-kind="sub"><div class="tx-ic">📱</div><div class="tx-info"><p class="tx-name">STC Play</p><p class="tx-date">١٠ يوليو · عملية متكررة (MIT) · MCC 5816</p></div><span class="pill" onclick="location.hash='raseed'">يتابعه رصيد</span><span class="tx-amt">-69 ر.س</span></div>
+    <div class="tx-row" data-kind="other"><div class="tx-ic">🚕</div><div class="tx-info"><p class="tx-name">أوبر</p><p class="tx-date">١٢ يوليو · مدفوعات رقمية</p></div><span class="tx-amt">-42 ر.س</span></div>
+    <div class="tx-row" data-kind="other"><div class="tx-ic">📚</div><div class="tx-info"><p class="tx-name">مكتبة جرير</p><p class="tx-date">١٣ يوليو · نقاط بيع</p></div><span class="tx-amt">-156 ر.س</span></div>
+    <div class="tx-row" data-kind="other"><div class="tx-ic">🛒</div><div class="tx-info"><p class="tx-name">أمازون السعودية</p><p class="tx-date">١٤ يوليو · متجر إلكتروني</p></div><span class="tx-amt">-230 ر.س</span></div>
+    <div class="tx-row" data-kind="sub"><div class="tx-ic">❓</div><div class="tx-info"><p class="tx-name">PAYMNT*SRV-8821</p><p class="tx-date">١٥ يوليو · عملية متكررة · تاجر غير معروف</p></div><span class="pill" onclick="location.hash='raseed'">مشبوه — راجع رصيد</span><span class="tx-amt">-15 ر.س</span></div>
+  </div>
+</section>
+
+<!-- ============ التمويل ============ -->
+<section class="page" id="page-finance">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">حلول التمويل</p>
+      <h1 class="page-title">التمويل</h1>
+      <p class="page-sub">منتجات تمويل متوافقة مع الشريعة</p>
+    </div>
+  </div>
+
+  <div class="fin-grid">
+    <div class="fin-card">
+      <span class="fin-ic">👤</span>
+      <span class="fin-name">تمويل شخصي</span>
+      <p class="fin-desc">تمويل يصل إلى ٥٠٠ ألف ريال بدون تحويل راتب، بإجراءات رقمية بالكامل.</p>
+      <span class="fin-rate">هامش ربح يبدأ من 2.9٪</span>
+      <button class="btn-k" onclick="setCalc(150000,36)">احسب قسطك</button>
+    </div>
+    <div class="fin-card">
+      <span class="fin-ic">🏠</span>
+      <span class="fin-name">تمويل عقاري</span>
+      <p class="fin-desc">تملّك منزلك بحلول مرنة مدعومة من برنامج سكني، بمدد تصل إلى ٣٠ سنة.</p>
+      <span class="fin-rate">هامش ربح يبدأ من 3.4٪</span>
+      <button class="btn-k" onclick="setCalc(500000,60)">احسب قسطك</button>
+    </div>
+    <div class="fin-card">
+      <span class="fin-ic">🚗</span>
+      <span class="fin-name">تمويل سيارات</span>
+      <p class="fin-desc">تأجير منتهٍ بالتمليك لسيارتك الجديدة بأقساط تناسب دخلك.</p>
+      <span class="fin-rate">هامش ربح يبدأ من 3.1٪</span>
+      <button class="btn-k" onclick="setCalc(80000,48)">احسب قسطك</button>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2 class="sec-title">حاسبة التمويل</h2></div>
+  <div class="calc" id="calcBox">
+    <div class="calc-fields">
+      <div class="cf">
+        <label>مبلغ التمويل: <b id="calcAmtLbl">150,000 ر.س</b></label>
+        <input type="range" id="calcAmt" min="5000" max="500000" step="5000" value="150000" oninput="runCalc()"/>
+      </div>
+      <div class="cf">
+        <label>مدة السداد: <b id="calcMoLbl">36 شهر</b></label>
+        <input type="range" id="calcMo" min="12" max="60" step="6" value="36" oninput="runCalc()"/>
+      </div>
+    </div>
+    <div class="calc-out">
+      <p class="co-val" id="calcPay">—</p>
+      <p class="co-lbl">القسط الشهري التقريبي</p>
+      <p class="co-tot" id="calcTot"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ البطاقات ============ -->
+<section class="page" id="page-cards">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">بطاقاتي</p>
+      <h1 class="page-title">البطاقات</h1>
+      <p class="page-sub">تحكم كامل في بطاقتك لحظياً</p>
+    </div>
+    <button class="btn-c" onclick="showToast('✅ طلب بطاقة إضافية — قريباً في النسخة الكاملة')">+ بطاقة جديدة</button>
+  </div>
+
+  <div class="cards-wrap">
+    <div class="mada" id="madaCard">
+      <div class="mada-top">
+        <div class="mada-logo">
+          <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="15.5" fill="rgba(255,255,255,.15)"/><path d="M18.4 10.2 L30 6.2 L30 38 L18.4 42 Z" fill="#fff"/></svg>
+          الإنماء
+        </div>
+        <span style="font-size:12px;font-weight:700;letter-spacing:1px">mada مدى</span>
+      </div>
+      <div class="chip"></div>
+      <p class="mada-num">•••• •••• •••• 4512</p>
+      <div class="mada-bottom"><span>NOURAH A</span><span>09/28</span></div>
+      <div class="mada-frozen-tag"><span>❄️ البطاقة مجمّدة</span></div>
+    </div>
+
+    <div class="ctl">
+      <div class="ctl-row">
+        <div class="ctl-info"><strong>تجميد مؤقت</strong><span>إيقاف جميع العمليات فوراً</span></div>
+        <label class="switch"><input type="checkbox" id="freezeSw" onchange="toggleFreeze(this)"><span class="slider"></span></label>
+      </div>
+      <div class="ctl-row">
+        <div class="ctl-info"><strong>المدفوعات عبر الإنترنت</strong><span>الشراء من المتاجر الإلكترونية</span></div>
+        <label class="switch"><input type="checkbox" checked onchange="showToast(this.checked?'✅ تم تفعيل مدفوعات الإنترنت':'⛔ تم إيقاف مدفوعات الإنترنت')"><span class="slider"></span></label>
+      </div>
+      <div class="ctl-row">
+        <div class="ctl-info"><strong>العمليات الدولية</strong><span>استخدام البطاقة خارج المملكة</span></div>
+        <label class="switch"><input type="checkbox" onchange="showToast(this.checked?'✅ تم تفعيل العمليات الدولية':'⛔ تم إيقاف العمليات الدولية')"><span class="slider"></span></label>
+      </div>
+      <div class="ctl-row">
+        <div class="ctl-info"><strong>الاشتراكات المتكررة</strong><span>٦ اشتراكات نشطة مرتبطة بهذه البطاقة</span></div>
+        <button class="btn-k" onclick="location.hash='raseed'">إدارتها في رصيد</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الاستثمار ============ -->
+<section class="page" id="page-invest">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">الإنماء للاستثمار</p>
+      <h1 class="page-title">الاستثمار</h1>
+      <p class="page-sub">محفظتك وصناديق الإنماء الاستثمارية</p>
+    </div>
+    <div class="hbadge">
+      <span class="val">42,300 ر</span>
+      <span class="lbl">قيمة المحفظة · <b style="color:var(--green)">+5.2٪</b> هذا العام</span>
+    </div>
+  </div>
+
+  <div class="inv-wrap">
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-head"><span class="panel-title">صناديق الإنماء</span></div>
+      <div class="fund-row">
+        <div class="fund-ic">📈</div>
+        <div class="fund-info"><p class="fund-name">صندوق الإنماء للأسهم السعودية</p><p class="fund-type">أسهم محلية · مخاطر مرتفعة</p></div>
+        <span class="fund-perf c-green">+7.4٪</span>
+        <button class="btn-k" onclick="showToast('✅ تم إضافة أمر اشتراك — قريباً في النسخة الكاملة')">اشترك</button>
+      </div>
+      <div class="fund-row">
+        <div class="fund-ic">🕌</div>
+        <div class="fund-info"><p class="fund-name">صندوق الإنماء للصكوك</p><p class="fund-type">صكوك · مخاطر منخفضة</p></div>
+        <span class="fund-perf c-green">+2.1٪</span>
+        <button class="btn-k" onclick="showToast('✅ تم إضافة أمر اشتراك — قريباً في النسخة الكاملة')">اشترك</button>
+      </div>
+      <div class="fund-row">
+        <div class="fund-ic">⚖️</div>
+        <div class="fund-info"><p class="fund-name">صندوق الإنماء المتوازن</p><p class="fund-type">متعدد الأصول · مخاطر متوسطة</p></div>
+        <span class="fund-perf c-red">-0.8٪</span>
+        <button class="btn-k" onclick="showToast('✅ تم إضافة أمر اشتراك — قريباً في النسخة الكاملة')">اشترك</button>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h4>أداء المحفظة — ٦ أشهر</h4>
+      <svg width="220" height="130" viewBox="0 0 220 130">
+        <g fill="var(--copper)">
+          <rect x="10"  y="70" width="24" height="55" rx="4" opacity=".45"/>
+          <rect x="45"  y="62" width="24" height="63" rx="4" opacity=".55"/>
+          <rect x="80"  y="72" width="24" height="53" rx="4" opacity=".5"/>
+          <rect x="115" y="48" width="24" height="77" rx="4" opacity=".7"/>
+          <rect x="150" y="38" width="24" height="87" rx="4" opacity=".85"/>
+          <rect x="185" y="25" width="24" height="100" rx="4"/>
+        </g>
+      </svg>
+      <p style="font-size:11px;color:var(--text-muted)">فبراير — يوليو ٢٠٢٦</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ رصيد ============ -->
+<section class="page" id="page-raseed">
   <div class="page-header">
     <div>
       <p class="eyebrow">ميزة رصيد</p>
@@ -330,6 +703,7 @@
       <div class="goal-months"><div class="n" id="monthsN">٧</div><div class="l">أشهر للهدف</div></div>
     </div>
   </div>
+</section>
 
 </div>
 
@@ -358,8 +732,74 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  /* ---------- Router ---------- */
+  const ROUTES={
+    home:{crumb:'<span class="here">الرئيسية</span>'},
+    accounts:{crumb:'<a href="#home">الرئيسية</a><span class="sep">‹</span><span class="here">الحسابات</span>'},
+    finance:{crumb:'<a href="#home">الرئيسية</a><span class="sep">‹</span><span class="here">التمويل</span>'},
+    cards:{crumb:'<a href="#home">الرئيسية</a><span class="sep">‹</span><span class="here">البطاقات</span>'},
+    invest:{crumb:'<a href="#home">الرئيسية</a><span class="sep">‹</span><span class="here">الاستثمار</span>'},
+    raseed:{crumb:'<a href="#home">الرئيسية</a><span class="sep">‹</span><a href="#home">الخدمات المصرفية الرقمية</a><span class="sep">‹</span><span class="here">رصيد</span>'}
+  };
+  function route(){
+    let r=(location.hash||'#home').slice(1);
+    if(!ROUTES[r])r='home';
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+    document.getElementById('page-'+r).classList.add('on');
+    document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active',a.dataset.route===r));
+    document.getElementById('crumbs').innerHTML=ROUTES[r].crumb;
+    window.scrollTo({top:0});
+  }
+  window.addEventListener('hashchange',route);
+  route();
+
+  /* ---------- عام ---------- */
+  function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3500)}
+  function copyIban(iban){
+    (navigator.clipboard?navigator.clipboard.writeText(iban):Promise.reject()).then(
+      ()=>showToast('✅ تم نسخ رقم الآيبان'),
+      ()=>showToast('✅ رقم الآيبان: '+iban)
+    );
+  }
+
+  /* ---------- الحسابات: فلترة العمليات ---------- */
+  function txFilter(btn,kind){
+    btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#txList .tx-row').forEach(r=>{
+      r.style.display=(kind==='all'||r.dataset.kind===kind||(kind==='other'&&r.dataset.kind==='other'))?'flex':'none';
+    });
+  }
+
+  /* ---------- التمويل: الحاسبة (مرابحة بهامش سنوي ثابت 3.5٪) ---------- */
+  const PROFIT=0.035;
+  function runCalc(){
+    const amt=+document.getElementById('calcAmt').value;
+    const mo=+document.getElementById('calcMo').value;
+    const total=amt*(1+PROFIT*(mo/12));
+    const pay=Math.round(total/mo);
+    document.getElementById('calcAmtLbl').textContent=amt.toLocaleString('en-US')+' ر.س';
+    document.getElementById('calcMoLbl').textContent=mo+' شهر';
+    document.getElementById('calcPay').textContent=pay.toLocaleString('en-US')+' ر.س';
+    document.getElementById('calcTot').textContent='إجمالي المبلغ: '+Math.round(total).toLocaleString('en-US')+' ر.س';
+  }
+  function setCalc(amt,mo){
+    document.getElementById('calcAmt').value=amt;
+    document.getElementById('calcMo').value=mo;
+    runCalc();
+    document.getElementById('calcBox').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  runCalc();
+
+  /* ---------- البطاقات ---------- */
+  function toggleFreeze(sw){
+    document.getElementById('madaCard').classList.toggle('frozen',sw.checked);
+    showToast(sw.checked?'❄️ تم تجميد البطاقة مؤقتاً — جميع العمليات موقوفة':'✅ تم إلغاء التجميد — البطاقة نشطة');
+  }
+
+  /* ---------- رصيد ---------- */
   function doFilter(btn,s){
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     btn.classList.add('active');
     document.querySelectorAll('.sub-card').forEach(c=>{c.style.display=(s==='all'||c.dataset.status===s)?'flex':'none'});
   }
@@ -385,8 +825,9 @@
     document.getElementById('goalBar').style.width=pct+'%';
     document.getElementById('savedLbl').textContent=`${saved.toLocaleString('ar-SA')} ريال وُفّرت`;
     document.getElementById('monthsN').textContent=mo||'🎉';
+    const hs=document.getElementById('homeSaved');
+    if(hs)hs.innerHTML=`${saved.toLocaleString('en-US')} <span>ر.س</span>`;
   }
-  function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
   let secs=86387,started=false;
   function startTimer(){
     if(started)return;started=true;
